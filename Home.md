@@ -231,7 +231,7 @@ trancriptVis(gtfFile = gtf,
              speArrowRelLen = 1)
 ```
 
-![](https://files.mdnice.com/user/15573/44a7b73b-9be9-4d6f-aedf-3924773fb734.png)
+![image](https://user-images.githubusercontent.com/64965509/178020558-9564c849-201d-4f24-842d-31a72db0a45e.png)
 
 We can **collpase multiple isoforms into one**:
 
