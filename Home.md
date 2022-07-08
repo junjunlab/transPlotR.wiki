@@ -1,0 +1,383 @@
+## Introduction
+
+There are some packages to plot gene structures, for example [**ggbio**](https://bioconductor.org/packages/release/bioc/html/ggbio.html), [**ggtranscript**](https://github.com/dzhang32/ggtranscript)... But there are still some limitations for them. The **IGV** software provides a good visualization for gene multiple isoforms. If you want to plot **protein-coding** or **non-coding genes**, it seems a little bit difficult for you to draw with a lot of codes. Here I developed a small R package named [**transPlotR**](https://github.com/junjunlab/transPlotR) which make gene structure visualization much easier. You can provide a little parameters to **trancriptVis** to make a plot with your own **GTF** files.
+
+## Installation
+
+```R
+# install.packages("devtools")
+devtools::install_github("junjunlab/transPlotR")
+```
+
+## Single gene
+
+Let's see a **non-coding gene**:
+
+```R
+# load test data
+data(gtf)
+
+# non-coding gene
+trancriptVis(gtfFile = gtf,
+             gene = 'Xist')
+```
+
+![](https://files.mdnice.com/user/15573/7730ddcd-682e-487c-b156-ae8e9a7f0a85.png)
+
+Plot **protein-coding** gene:
+
+```R
+# coding gene
+trancriptVis(gtfFile = gtf,
+             gene = 'Nanog')
+```
+
+![](https://files.mdnice.com/user/15573/63f870bd-640d-44cb-85cd-ff4bd1c4485d.png)
+
+Change exon **fill color**:
+
+```R
+# change fill color
+trancriptVis(gtfFile = gtf,
+             gene = 'Nanog',
+             exonFill = '#CCFF00')
+```
+
+![](https://files.mdnice.com/user/15573/2642abdc-ded9-4b04-9edf-0ffec0e37143.png)
+
+Change **label size,color and position**:
+
+```R
+# change label size,color and position
+trancriptVis(gtfFile = gtf,
+             gene = 'Nanog',
+             textLabelSize = 4,
+             textLabelColor = 'red',
+             relTextDist = 0)
+```
+
+![](https://files.mdnice.com/user/15573/bad3b60d-4af6-4b5d-98df-e83c8e1b7299.png)
+
+Label with **gene_name**:
+
+```R
+# aes by gene name
+trancriptVis(gtfFile = gtf,
+             gene = 'Nanog',
+             textLabel = 'gene_name')
+```
+
+![](https://files.mdnice.com/user/15573/03827ce5-c871-43b9-b484-ade07045b22d.png)
+
+Fill **color by transcript**:
+
+```R
+# color aes by transcript
+trancriptVis(gtfFile = gtf,
+             gene = 'Tpx2',
+             exonColorByTrans = T)
+```
+
+![](https://files.mdnice.com/user/15573/388e6838-1ecb-4969-b2de-5239481ca47d.png)
+
+change **arrow color** and **type**:
+
+```R
+# change arrow color and type
+trancriptVis(gtfFile = gtf,
+             gene = 'Nanog',
+             arrowCol = 'orange',
+             arrowType = 'closed')
+```
+
+![](https://files.mdnice.com/user/15573/64a31cc1-baaa-47fc-b2f9-b3425f74e7dc.png)
+
+If **no intron** a gene, we can change **arrow color** to visualize easily:
+
+```R
+# no intron gene and add arrow color
+# change arrow color and type
+trancriptVis(gtfFile = gtf,
+             gene = 'Jun',
+             textLabel = 'gene_name',
+             arrowCol = 'white',
+             arrowType = 'closed') +
+  theme_void()
+```
+
+![](https://files.mdnice.com/user/15573/36490ba8-f3b2-487a-b86a-24607930f5fb.png)
+
+Add **arrow numbers**:
+
+```R
+# add arrow breaks
+trancriptVis(gtfFile = gtf,
+             gene = 'Nanog',
+             arrowCol = 'orange',
+             arrowType = 'closed',
+             arrowBreak = 0.1)
+```
+
+![](https://files.mdnice.com/user/15573/e5ff2200-2ab0-451b-a28a-16ed08324702.png)
+
+If you want to visualize some **specific transcripts**, you only need to **supply transcript_id**:
+
+```R
+# draw specific transcript
+p1 <- trancriptVis(gtfFile = gtf,
+                   gene = 'Commd7')
+
+p2 <- trancriptVis(gtfFile = gtf,
+                   gene = 'Commd7',
+                   myTranscript = c('ENSMUST00000071852','ENSMUST00000109782'))
+
+# combine
+cowplot::plot_grid(p1,p2,ncol = 2,align = 'hv')
+```
+
+![](https://files.mdnice.com/user/15573/e628d67d-14ea-43e9-9c8b-7971fb2680f5.png)
+
+## Specific Arrow type
+
+Here I develop **a new stype arrow** which can be drawn on plot. Maybe you have seen this in some papers.
+
+Let's make a contrast:
+
+```R
+# add specific arrow
+pneg <- trancriptVis(gtfFile = gtf,
+                     gene = 'Gucy2e',
+                     newStyleArrow = T)
+
+ppos <- trancriptVis(gtfFile = gtf,
+                     gene = 'Tex15',
+                     newStyleArrow = T)
+
+# combine
+cowplot::plot_grid(pneg,ppos,ncol = 2,align = 'hv')
+```
+
+![](https://files.mdnice.com/user/15573/a64bf27e-e94e-4518-a57f-46c719a4e4dc.png)
+
+We can also **remove normal arrows**:
+
+```R
+# remove normal arrow
+trancriptVis(gtfFile = gtf,
+             gene = 'Fat1',
+             newStyleArrow = T,
+             addNormalArrow = F)
+```
+
+![](https://files.mdnice.com/user/15573/3653ce36-f3e4-4e78-8b1a-a0f6b1bdd7e1.png)
+
+We can control **arrow color,size and position**:
+
+```R
+# change position size color and height
+trancriptVis(gtfFile = gtf,
+             gene = 'Fat1',
+             newStyleArrow = T,
+             addNormalArrow = F,
+             speArrowRelPos = 0.5,
+             speArrowLineSize = 1,
+             speArrowCol = 'red',
+             speArrowRelHigh = 3)
+```
+
+![](https://files.mdnice.com/user/15573/0a60caff-38cd-49ca-bc51-649482019296.png)
+
+Besides we can draw **cicular plot with this new style arrow**:
+
+```R
+# circle plot with specific arrow
+trancriptVis(gtfFile = gtf,
+             gene = 'F11',
+             newStyleArrow = T,
+             addNormalArrow = F,
+             circle = T,
+             ylimLow = -2)
+```
+
+![](https://files.mdnice.com/user/15573/9409537c-4883-4158-866d-a4e02903f787.png)
+
+## Multiple gene structures
+
+This package can **draw multiple genes structures** on plot, but you should `keep in mind`, multiple genes should **on the same chromosome** and **close to each other**. It does make sense with biological significance:
+
+```R
+# support multiple gene
+# should on same chromosome and close to each other
+trancriptVis(gtfFile = gtf,
+             gene = c('Trmt6','Mcm8','Crls1','Lrrn4','Fermt1'),
+             textLabel = 'gene_name')
+```
+
+![](https://files.mdnice.com/user/15573/a1fffffb-6b0d-4f9c-b43f-551deb91d475.png)
+
+here shows the `IGV` plot with a little difference (because I use `ensembl GTF` file):
+
+![](https://files.mdnice.com/user/15573/3c44e499-e243-40c2-ad3d-a66cfa0b992b.png)
+
+We can collpase multiple isoforms into one:
+
+```R
+# collapse gene
+trancriptVis(gtfFile = gtf,
+             gene = c('Trmt6','Mcm8','Crls1','Lrrn4','Fermt1'),
+             textLabel = 'gene_name',
+             collapse = T,
+             relTextDist = 0.2)
+```
+
+![](https://files.mdnice.com/user/15573/d71b8f16-d322-41ab-9df7-8d60a9c44984.png)
+
+## Plot with a given region
+
+You can **give a specific range** including `chr`,`start` and `end`:
+
+```R
+# support plot at a given region
+trancriptVis(gtfFile = gtf,
+             Chr = 11,
+             posStart = 69609973,
+             posEnd = 69624790)
+```
+
+![](https://files.mdnice.com/user/15573/9eb3ce71-6ac5-4c55-a72e-f0c07de0e0ab.png)
+
+## Circlular plot
+
+We can also draw gene structures with a **circular layout** format:
+
+```R
+# draw circle structure
+trancriptVis(gtfFile = gtf,
+             gene = 'Gucy2e',
+             textLabelSize = 4,
+             circle = T)
+```
+
+![](https://files.mdnice.com/user/15573/2524c55e-a2ea-4c61-aaa3-f5cfd81c015a.png)
+
+Making **circle smaller**:
+
+```R
+# change circle small
+trancriptVis(gtfFile = gtf,
+             gene = 'Gucy2e',
+             textLabelSize = 4,
+             circle = T,
+             ylimLow = 0)
+```
+
+![](https://files.mdnice.com/user/15573/90ba1737-54c4-49a0-8ff2-d792c2488eed.png)
+
+Change circle **open angle**:
+
+```R
+# change circle angle
+c1 <- trancriptVis(gtfFile = gtf,
+             gene = 'F11',
+             textLabelSize = 4,
+             circle = T,
+             ylimLow = 0,
+             openAngle = 0)
+
+c2 <- trancriptVis(gtfFile = gtf,
+             gene = 'F11',
+             textLabelSize = 4,
+             circle = T,
+             ylimLow = 0,
+             openAngle = 0.2)
+
+# combine
+cowplot::plot_grid(c1,c2,ncol = 2,align = 'hv')
+```
+
+![](https://files.mdnice.com/user/15573/3e728603-4e45-4590-a953-6e6a5513c085.png)
+
+Exon **fill color by transcript**:
+
+```R
+# chenge aes fill
+trancriptVis(gtfFile = gtf,
+             gene = 'Gucy2e',
+             textLabelSize = 4,
+             circle = T,
+             ylimLow = 0,
+             exonColorByTrans = T)
+```
+
+![](https://files.mdnice.com/user/15573/41b9f821-f918-4e2e-b9f0-1bdab7eb7b73.png)
+
+Change **segment line color**:
+
+```R
+# change segment color
+trancriptVis(gtfFile = gtf,
+             gene = 'Gucy2e',
+             textLabelSize = 4,
+             circle = T,
+             ylimLow = 0,
+             exonColorByTrans = T,
+             circSegCol = 'black')
+```
+
+![](https://files.mdnice.com/user/15573/2006343e-c572-46f2-ae51-f1d23f69b979.png)
+
+Add gene name:
+
+```R
+# add gene name
+trancriptVis(gtfFile = gtf,
+             gene = 'Gucy2e',
+             textLabel = 'gene_name',
+             textLabelSize = 5,
+             circle = T,
+             ylimLow = 0,
+             exonColorByTrans = T)
+```
+
+![](https://files.mdnice.com/user/15573/8fd3b1c2-9e18-4d9a-96ca-952ef594a3fb.png)
+
+Remove **connect line**:
+
+```R
+# remove line
+trancriptVis(gtfFile = gtf,
+             gene = 'Gucy2e',
+             textLabel = 'gene_name',
+             textLabelSize = 5,
+             circle = T,
+             ylimLow = 0,
+             exonColorByTrans = T,
+             text_only = T)
+```
+
+![](https://files.mdnice.com/user/15573/94a3606a-1c47-4bb7-b968-19dfc3143ed6.png)
+
+Draw **multiple genes**:
+
+```R
+# multiple gene
+trancriptVis(gtfFile = gtf,
+             gene = c('Pfn1','Eno3','Spag7'),
+             textLabel = 'gene_name',
+             textLabelSize = 2,
+             circle = T,
+             ylimLow = -5,
+             text_only = T,
+             circSegCol = 'grey80',
+             exonColorByTrans = T)
+```
+
+![](https://files.mdnice.com/user/15573/74a92cc6-bead-4b2f-82ef-af008a781358.png)
+
+## End
+
+More parameters refer to:
+
+```R
+?trancriptVis
+```
