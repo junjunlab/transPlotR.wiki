@@ -75,7 +75,7 @@ Fill **color by transcript**:
 # color aes by transcript
 trancriptVis(gtfFile = gtf,
              gene = 'Tpx2',
-             exonColorByTrans = T)
+             exonColorBy = 'transcript_id')
 ```
 
 ![](https://files.mdnice.com/user/15573/388e6838-1ecb-4969-b2de-5239481ca47d.png)
@@ -219,7 +219,21 @@ here shows the `IGV` plot with a little difference (because I use `ensembl GTF` 
 
 ![](https://files.mdnice.com/user/15573/3c44e499-e243-40c2-ad3d-a66cfa0b992b.png)
 
-We can collpase multiple isoforms into one:
+**Color by gene** and **change arrow length**:
+
+```R
+# color by gene and change arrow length
+trancriptVis(gtfFile = gtf,
+             gene = c('Crls1','Fermt1'),
+             textLabel = 'gene_name',
+             exonColorBy = 'gene_name',
+             newStyleArrow = T,
+             speArrowRelLen = 1)
+```
+
+![](https://files.mdnice.com/user/15573/44a7b73b-9be9-4d6f-aedf-3924773fb734.png)
+
+We can **collpase multiple isoforms into one**:
 
 ```R
 # collapse gene
