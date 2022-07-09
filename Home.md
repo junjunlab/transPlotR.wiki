@@ -11,6 +11,8 @@ devtools::install_github("junjunlab/transPlotR")
 
 ## Single gene
 
+> Note: You use **rtracklayer** package to import GTF file into R.
+
 Let's see a **non-coding gene**:
 
 ```R
