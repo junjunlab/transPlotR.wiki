@@ -11,8 +11,6 @@ devtools::install_github("junjunlab/transPlotR")
 
 ## Single gene
 
-> Note: You use **rtracklayer** package to import GTF file into R.
-
 Let's see a **non-coding gene**:
 
 ```R
@@ -171,7 +169,20 @@ trancriptVis(gtfFile = gtf,
              addNormalArrow = F)
 ```
 
-![](https://files.mdnice.com/user/15573/3653ce36-f3e4-4e78-8b1a-a0f6b1bdd7e1.png)
+![](https://files.mdnice.com/user/15573/4085c8e5-647f-4762-937c-ad444a8c3081.png)
+
+As you can see, the specific arrow length is **proportional to each transcript length**, we can set to `the same length relative to the longest transcript`:
+
+```R
+# draw absolute specific arrow
+trancriptVis(gtfFile = gtf,
+             gene = 'Fat1',
+             newStyleArrow = T,
+             addNormalArrow = F,
+             absSpecArrowLen = T)
+```
+
+![](https://files.mdnice.com/user/15573/19b459f0-908c-4970-9518-3c73be3d703c.png)
 
 We can control **arrow color,size and position**:
 
@@ -203,6 +214,21 @@ trancriptVis(gtfFile = gtf,
 
 ![](https://files.mdnice.com/user/15573/9409537c-4883-4158-866d-a4e02903f787.png)
 
+Circle plot with absolute specific arrow:
+
+```R
+# circle plot with absolute specific arrow
+trancriptVis(gtfFile = gtf,
+             gene = 'F11',
+             newStyleArrow = T,
+             addNormalArrow = F,
+             circle = T,
+             ylimLow = -2,
+             absSpecArrowLen = T)
+```
+
+![](https://files.mdnice.com/user/15573/2bdbfc3e-1b03-4ab2-a7a1-d58a0610c98b.png)
+
 ## Multiple gene structures
 
 This package can **draw multiple genes structures** on plot, but you should `keep in mind`, multiple genes should **on the same chromosome** and **close to each other**. It does make sense with biological significance:
@@ -233,7 +259,7 @@ trancriptVis(gtfFile = gtf,
              speArrowRelLen = 1)
 ```
 
-![image](https://user-images.githubusercontent.com/64965509/178020558-9564c849-201d-4f24-842d-31a72db0a45e.png)
+![](https://files.mdnice.com/user/15573/44a7b73b-9be9-4d6f-aedf-3924773fb734.png)
 
 We can **collpase multiple isoforms into one**:
 
