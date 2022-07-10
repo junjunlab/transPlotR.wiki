@@ -212,7 +212,7 @@ trancriptVis(gtfFile = gtf,
              ylimLow = -2)
 ```
 
-![](https://files.mdnice.com/user/15573/9409537c-4883-4158-866d-a4e02903f787.png)
+![image](https://user-images.githubusercontent.com/64965509/178132214-f74926cc-daf2-460a-b721-2b3e06b9d5f6.png)
 
 Circle plot with absolute specific arrow:
 
@@ -227,7 +227,7 @@ trancriptVis(gtfFile = gtf,
              absSpecArrowLen = T)
 ```
 
-![](https://files.mdnice.com/user/15573/2bdbfc3e-1b03-4ab2-a7a1-d58a0610c98b.png)
+![](https://files.mdnice.com/user/15573/e8c0dc3f-758c-40e8-afc1-75274ee131c5.png)
 
 ## Multiple gene structures
 
