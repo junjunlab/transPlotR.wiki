@@ -212,7 +212,7 @@ trancriptVis(gtfFile = gtf,
              ylimLow = -2)
 ```
 
-![image](https://user-images.githubusercontent.com/64965509/178132214-f74926cc-daf2-460a-b721-2b3e06b9d5f6.png)
+![](https://files.mdnice.com/user/15573/4ddeb13a-0210-4ba7-a9ca-d66619c87b5a.png)
 
 Circle plot with absolute specific arrow:
 
@@ -415,6 +415,92 @@ trancriptVis(gtfFile = gtf,
 ```
 
 ![](https://files.mdnice.com/user/15573/74a92cc6-bead-4b2f-82ef-af008a781358.png)
+
+Label with **transcript_name**:
+
+```R
+# textlabel with transcript_name
+trancriptVis(gtfFile = gtf,
+             gene = 'Gucy2e',
+             textLabelSize = 4,
+             circle = T,
+             ylimLow = 0,
+             textLabel = 'transcript_name',
+             addNormalArrow = F,
+             newStyleArrow = T)
+```
+
+![](https://files.mdnice.com/user/15573/b80bd29c-c654-470f-a6bb-7adc6e303f9c.png)
+
+## Cross Distance and Chromosome
+
+Imaging if you want to plot `multiple genes` which are **far away from each other** or **located on different chromosomes** which is not reasonable. Maybe you will get a strange figure, let's see three genes on the `top/middle/end` **chromosome 1**:
+
+```R
+# single plot
+lapply(c('Camk1g','Daw1','Oprk1'), function(x){
+  trancriptVis(gtfFile = gtf,
+               gene = x,
+               textLabel = 'gene_name')
+}) -> plist
+
+# combine
+cowplot::plot_grid(plotlist = plist,ncol = 3,align = 'hv')
+```
+
+![](https://files.mdnice.com/user/15573/f04b11e5-68d4-432f-897d-284451ff4156.png)
+
+If you suply these genes with vectors:
+
+```R
+# plot tegether
+trancriptVis(gtfFile = gtf,
+             gene = c('Camk1g','Daw1','Oprk1'),
+             textLabel = 'gene_name')
+```
+
+![image](https://user-images.githubusercontent.com/64965509/178233546-4db8e744-a43b-4766-820f-a6415bcf0826.png)
+
+It seems something wrong. Because their distance is to long, we can **facet by gene**:
+
+```R
+# facet by gene
+trancriptVis(gtfFile = gtf,
+             gene = c('Camk1g','Daw1','Oprk1'),
+             facetByGene = T)
+```
+
+![image](https://user-images.githubusercontent.com/64965509/178234228-d812ec0e-ab2f-43e3-9bf7-14c1194d8156.png)
+
+
+We can **remove normal arrow** and **add absolute arrow**:
+
+```R
+# add new arrow and remove normal arrow
+trancriptVis(gtfFile = gtf,
+             gene = c('Camk1g','Daw1','Oprk1'),
+             facetByGene = T,
+             newStyleArrow = T,
+             absSpecArrowLen = T,
+             speArrowRelLen = 0.1,
+             addNormalArrow = F)
+```
+
+![image](https://user-images.githubusercontent.com/64965509/178233695-b6ffae74-cc2f-4d8a-a2fa-ef51c4e38cf0.png)
+
+Plot **three chromosome genes**:
+
+```R
+# for different chromosome genes
+# chr1:Camk1g chr2:Duox2 chr3:Ttll7
+trancriptVis(gtfFile = gtf,
+             gene = c('Camk1g','Duox2','Ttll7'),
+             facetByGene = T)
+```
+
+![](https://files.mdnice.com/user/15573/6ba6f38f-6fd0-4920-83bd-1616d1f71362.png)
+
+Good job!
 
 ## End
 
