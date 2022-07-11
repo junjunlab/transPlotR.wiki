@@ -502,6 +502,67 @@ trancriptVis(gtfFile = gtf,
 
 Good job!
 
+## Relative position
+
+As we can see, all figures were produced on the **genome positions**, sometimes you want to **compare different transcripts with relative length**, we can set each transcript `start(plus strand)/end(negtive strand)` as **0** to make them more comparable.
+
+Set **forcePosRel = T**:
+
+```R
+# transform relative position
+trancriptVis(gtfFile = gtf,
+             gene = c('Camk1g','Daw1','Oprk1'),
+             facetByGene = T,
+             newStyleArrow = T,
+             absSpecArrowLen = T,
+             speArrowRelLen = 0.1,
+             addNormalArrow = F,
+             forcePosRel = T)
+```
+
+![image](https://user-images.githubusercontent.com/64965509/178267790-74b24f7d-8b1e-41b9-adbd-c69a8581bef1.png)
+
+Ajusted with other parameters:
+
+```R
+# ajusted with facet parameters
+trancriptVis(gtfFile = gtf,
+             gene = c('Camk1g','Daw1','Oprk1'),
+             facetByGene = T,
+             newStyleArrow = T,
+             absSpecArrowLen = T,
+             speArrowRelLen = 0.1,
+             addNormalArrow = F,
+             forcePosRel = T,
+             ncolGene = 1,
+             scales = 'free_y',
+             strip.position = 'left',
+             textLabelSize = 2,
+             exonColorBy = 'gene_name',
+             textLabel = 'transcript_name',
+             panel.spacing = 0)
+```
+
+![](https://files.mdnice.com/user/15573/a4739080-de90-4171-a8d6-427cee8afac6.png)
+
+Circular plot:
+
+```R
+# cicular plot with relative position
+trancriptVis(gtfFile = gtf,
+             gene = 'Nanog',
+             textLabelSize = 4,
+             circle = T,
+             ylimLow = 0,
+             textLabel = 'transcript_name',
+             addNormalArrow = F,
+             newStyleArrow = T,
+             exonColorBy = 'transcript_name',
+             forcePosRel = T)
+```
+
+![image](https://user-images.githubusercontent.com/64965509/178267696-8ed8f0e2-6160-4613-a4f0-c45ff5f781c7.png)
+
 ## End
 
 More parameters refer to:
