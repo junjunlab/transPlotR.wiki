@@ -450,7 +450,7 @@ cowplot::plot_grid(plotlist = plist,ncol = 3,align = 'hv')
 
 ![](https://files.mdnice.com/user/15573/f04b11e5-68d4-432f-897d-284451ff4156.png)
 
-If you suply these genes with vectors:
+If you supply these genes with vectors:
 
 ```R
 # plot tegether
@@ -562,6 +562,73 @@ trancriptVis(gtfFile = gtf,
 ```
 
 ![image](https://user-images.githubusercontent.com/64965509/178267696-8ed8f0e2-6160-4613-a4f0-c45ff5f781c7.png)
+
+## Reverse negtive strand
+
+Here I supply a parameter to **control negtive strand direction** when you produce plot with **relative position settings**, `revNegStrand = T` can acheive this:
+
+```R
+# reverse negtive strand
+trancriptVis(gtfFile = gtf,
+             gene = c('Camk1g','Daw1','Oprk1'),
+             facetByGene = T,
+             newStyleArrow = T,
+             absSpecArrowLen = T,
+             speArrowRelLen = 0.1,
+             addNormalArrow = F,
+             forcePosRel = T,
+             revNegStrand = T)
+```
+
+![](https://files.mdnice.com/user/15573/81fe7a9e-1d20-45e4-b021-885b67a899df.png)
+
+We know **Camk1g** gene is located on the **negtive strand**, here we force it to be same as plus strand gene and the **new style arrow direction will also be changed**.
+
+Let's see **another example**:
+
+```R
+# ajusted with facet parameters
+p1 <- trancriptVis(gtfFile = gtf,
+                   gene = c('Camk1g','Daw1','Oprk1'),
+                   facetByGene = T,
+                   newStyleArrow = T,
+                   absSpecArrowLen = T,
+                   speArrowRelLen = 0.1,
+                   addNormalArrow = F,
+                   forcePosRel = T,
+                   ncolGene = 1,
+                   scales = 'free_y',
+                   strip.position = 'left',
+                   textLabelSize = 2,
+                   exonColorBy = 'gene_name',
+                   textLabel = 'transcript_name',
+                   panel.spacing = 0)
+
+# reverse negtive strand
+p2 <- trancriptVis(gtfFile = gtf,
+                   gene = c('Camk1g','Daw1','Oprk1'),
+                   facetByGene = T,
+                   newStyleArrow = T,
+                   absSpecArrowLen = T,
+                   speArrowRelLen = 0.1,
+                   addNormalArrow = F,
+                   forcePosRel = T,
+                   ncolGene = 1,
+                   scales = 'free_y',
+                   strip.position = 'left',
+                   textLabelSize = 2,
+                   exonColorBy = 'gene_name',
+                   textLabel = 'transcript_name',
+                   panel.spacing = 0,
+                   revNegStrand = T)
+
+# combine
+cowplot::plot_grid(plotlist = list(p1,p2),ncol = 2,align = 'hv')
+```
+
+![](https://files.mdnice.com/user/15573/283cac9f-22a3-45cb-b2e7-3abde1b086d9.png)
+
+> It seems that these different transcripts will be **more comparable** of multiple genes.
 
 ## End
 
