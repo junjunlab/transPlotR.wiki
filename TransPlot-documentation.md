@@ -288,7 +288,7 @@ trancriptVis(gtfFile = gtf,
 
 ![](https://files.mdnice.com/user/15573/9eb3ce71-6ac5-4c55-a72e-f0c07de0e0ab.png)
 
-## Circlular plot
+## Circular plot
 
 We can also draw gene structures with a **circular layout** format:
 
